@@ -1,0 +1,14 @@
+services:
+  ragflow-cpu:
+    image: ${RAGFLOW_IMAGE}
+    env_file: .env.arm64.local
+    build:
+      context: ../
+      dockerfile: Dockerfile
+      args:
+        SKIP_MSODBC: "1"
+    platform: linux/arm64
+    volumes:
+      - ./ragflow-logs:/ragflow/logs
+      - ./service_conf.arm64.local.yaml.template:/ragflow/conf/service_conf.yaml.template
+      - ./entrypoint.sh:/ragflow/entrypoint.sh
